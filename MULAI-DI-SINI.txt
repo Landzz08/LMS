@@ -1,0 +1,25 @@
+Orbit IPAS untuk Netlify | Tanpa terminal
+
+1. Ekstrak ZIP di laptop. Buat repositori Private kosong di github.com/new.
+2. Pilih uploading an existing file. Seret folder app dan public beserta package.json,
+   package-lock.json dan netlify.toml ke halaman unggah. Pertahankan susunan folder.
+   Pastikan package.json ada di halaman utama repositori. Klik Commit changes.
+3. Di app.netlify.com pilih Add new project > Import an existing project > GitHub.
+   Izinkan akses ke repositori LMS lalu pilih repositorinya. Gunakan pengaturan
+   netlify.toml yang disertakan (build npm run build, direktori .next).
+4. Sebelum deploy, buka Environment variables dan tambah ORBIT_SETUP_KEY.
+   Isi dengan kode rahasia acak buatanmu minimal 20 karakter. Simpan di pengelola
+   kata sandi. Beri akses ke Functions dan Production. Jangan tulis di GitHub.
+5. Pilih Deploy. Proyek menggunakan @netlify/database untuk mengaktifkan PostgreSQL.
+   Cek Data & Storage > Database. Bila belum ada database, buat di sana lalu deploy ulang.
+   Alternatif bila fitur tidak tersedia pada akunmu, isi DATABASE_URL dengan URL
+   koneksi PostgreSQL kosong dari Neon dengan SSL lalu deploy ulang.
+6. Buka alamat produksi .netlify.app, pilih Guru. Daftarkan guru pertama memakai
+   ORBIT_SETUP_KEY. Uji satu akun siswa sebelum membagikan tautan. Batas proyek 4 MB.
+7. Ini instalasi baru. Akun, riwayat, nilai dan unggahan lama tidak ikut pindah.
+   Gunakan spreadsheet baru agar rekap sebelumnya tidak tertimpa. Ikuti petunjuk
+   Google Sheets di dashboard guru dan gunakan public/Orbit.gs. Kunci Google
+   Apps Script berbeda dari ORBIT_SETUP_KEY. Jangan unggah rahasia ke repositori.
+
+Netlify Drop biasa tidak menjalankan build Next.js yang dibutuhkan halaman login.
+Jika koneksi kelas gagal, periksa log Functions dan status database terlebih dahulu.
